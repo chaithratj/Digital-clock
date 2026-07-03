@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#0f0c29);
+    background-size:400% 400%;
+    animation:bgAnimation 12s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes bgAnimation{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:420px;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+    0 8px 32px rgba(0,0,0,.35),
+    0 0 20px rgba(0,255,255,.15);
+}
+
+h1{
+    color:white;
+    margin-bottom:30px;
+    font-size:32px;
+    letter-spacing:2px;
+}
+
+#dgclk{
+    font-family:'Orbitron',sans-serif;
+    font-size:42px;
+    color:#00fff7;
+    text-shadow:
+    0 0 10px #00fff7,
+    0 0 20px #00fff7,
+    0 0 40px #00fff7;
+
+    padding:20px;
+    border-radius:15px;
+    background:rgba(0,0,0,.3);
+    border:1px solid rgba(255,255,255,.1);
+}
+
+#date{
+    margin-top:20px;
+    color:white;
+    font-size:18px;
+    letter-spacing:1px;
+}
+
+.footer{
+    margin-top:30px;
+    color:#ddd;
+    font-size:14px;
+}
+
+@media(max-width:500px){
+
+.container{
+    width:90%;
+    padding:30px;
+}
+
+#dgclk{
+    font-size:28px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🕒 Digital Clock</h1>
+
+<div id="dgclk"></div>
+
+<div id="date"></div>
+
+<div class="footer">
+
+</div>
+
+</div>
+
+<script>
+
+let clock=document.getElementById("dgclk");
+let currentDate=document.getElementById("date");
+
+function digiclock(){
+
+let date=new Date();
+
+let h=date.getHours().toString().padStart(2,'0');
+let m=date.getMinutes().toString().padStart(2,'0');
+let s=date.getSeconds().toString().padStart(2,'0');
+let ms=Math.floor(date.getMilliseconds()/10).toString().padStart(2,'0');
+
+clock.innerHTML=`${h} : ${m} : ${s} : ${ms}`;
+
+const options={
+weekday:'long',
+year:'numeric',
+month:'long',
+day:'numeric'
+};
+
+currentDate.innerHTML=date.toLocaleDateString('en-US',options);
+
+}
+
+digiclock();
+
+setInterval(digiclock,10);
+
+</script>
+
+</body>
+</html>
